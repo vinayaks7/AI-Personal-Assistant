@@ -2,12 +2,13 @@ services:
   - type: web
     name: personal-accountability-manager-api
     runtime: python
-    pythonVersion: "3.13.14"
     plan: free
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
     startCommand: python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
     healthCheckPath: /api/v1/health/
     envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.14"
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_DEBUG
